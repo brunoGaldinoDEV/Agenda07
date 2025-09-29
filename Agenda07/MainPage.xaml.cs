@@ -6,12 +6,10 @@ namespace Agenda07
 {
     public partial class MainPage : ContentPage
     {
-
         public MainPage()
         {
             InitializeComponent();
         }
-
         private async void Button_Clicked(object sender, EventArgs e)
         {
             try 
@@ -23,6 +21,12 @@ namespace Agenda07
 
                     if (t != null)
                     {
+                        if (t.description == "Sem conexão com a internet.")
+                        {
+                            await DisplayAlert("Ops", t.description, "OK");
+                        }
+
+
                         string dados_previsao = "";
                         string dados_descricao = "";
                         string dados_InformacaoExtra = "";
@@ -37,11 +41,6 @@ namespace Agenda07
                         dados_descricao = $"Descrição: {t.description} \n" ;
                         dados_InformacaoExtra = $"Velocidade do ar: {t.speed} \n" +
                                          $"Visibilidade: {t.visibility}";
-
-                        if (t.description == "Sem conexão com a internet.")
-                        {
-                            await DisplayAlert("Ops", t.description, "OK");
-                        }
 
                         lbl_res.Text = dados_previsao;
                         lbl_des.Text = dados_descricao;
